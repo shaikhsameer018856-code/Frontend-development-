@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASILICO — Fine Dining & Culinary Artistry</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        basilico: {
+                            dark: '#080B0A',
+                            card: 'rgba(20, 26, 23, 0.55)',
+                            gold: '#D4AF37',
+                            emerald: '#1E3A2B',
+                            muted: '#8A9A86'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Italiana', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #080B0A;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Glassmorphism Stylings */
+        .glass-panel {
+            background: rgba(20, 26, 23, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+        }
+
+        .glass-nav {
+            background: rgba(8, 11, 10, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 58, 43, 0.25) 0%, rgba(12, 18, 15, 0.6) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(30, 58, 43, 0.3);
+        }
+
+        /* Ambient Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(30, 58, 43, 0.35) 0%, rgba(8, 11, 10, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080B0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3A2B;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-900 selection:text-amber-200">
+
+    <!-- Ambient Lighting Backgrounds -->
+    <div class="ambient-glow top-0 left-1/4 -translate-x-1/2"></div>
+    <div class="ambient-glow top-1/3 right-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-3xl tracking-widest text-white font-light flex items-center gap-2">
+                BASILICO
+            </a>
+            <nav class="hidden md:flex items-center gap-10 text-xs tracking-widest uppercase text-slate-300 font-light">
+                <a href="#about" class="hover:text-amber-300 transition-colors">Philosophy</a>
+                <a href="#menu" class="hover:text-amber-300 transition-colors">Culinary Menu</a>
+                <a href="#applications" class="hover:text-amber-300 transition-colors">Avenues</a>
+                <a href="#reservation" class="hover:text-amber-300 transition-colors">Reservation</a>
+            </nav>
+            <a href="#reservation" class="glass-panel px-6 py-2.5 rounded-full text-xs uppercase tracking-widest text-amber-300 hover:bg-amber-300/10 hover:border-amber-300/40 transition-all border border-amber-300/20">
+                Book A Table
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop" 
+                 alt="Cinematic Fine Dining Atmosphere" 
+                 class="w-full h-full object-cover opacity-25 scale-105 hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#080B0A] via-[#080B0A]/50 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center hero-content">
+            <span class="inline-block px-5 py-2 rounded-full glass-panel text-xs uppercase tracking-widest text-amber-300 mb-6 border border-amber-300/20">
+                A Fine Dining Experience
+            </span>
+            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl font-normal tracking-wide text-white mb-8 leading-none">
+                Elegance <span class="italic text-amber-200/80 font-light">&</span> Warmth
+            </h1>
+            <p class="max-w-2xl mx-auto text-base md:text-lg text-slate-300 font-light mb-10 leading-relaxed">
+                Immerse yourself in a luxurious dark-mode culinary journey, where cinematic glassmorphism meets uncompromised gastronomic artistry.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <a href="#reservation" class="w-full sm:w-auto px-9 py-4 rounded-full bg-amber-300 text-black font-medium text-xs uppercase tracking-widest hover:bg-amber-200 transition-all duration-300 shadow-lg shadow-amber-300/10">
+                    Reserve An Experience
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-9 py-4 rounded-full glass-panel text-white font-medium text-xs uppercase tracking-widest hover:bg-white/10 transition-all">
+                    Explore Tasting Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy / About Section -->
+    <section id="about" class="py-32 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6 scroll-reveal">
+                <span class="text-xs uppercase tracking-widest text-amber-300 font-medium">Culinary Philosophy</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-white font-light leading-tight">
+                    Crafted for Fine Dining Establishments
+                </h2>
+                <p class="text-slate-300 text-base leading-relaxed font-light">
+                    The Basilico template redefines online presence for luxury bistros, private dining rooms, and personal chef brands. Every layout is curated with cinematic depth, sophisticated typography, and fluid GSAP physics to leave an indelible first impression.
+                </p>
+                <div class="grid grid-cols-2 gap-8 pt-8 border-t border-amber-300/10">
+                    <div>
+                        <div class="text-4xl font-serif text-amber-300"> Michelin </div>
+                        <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Inspired Aesthetic</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-serif text-amber-300">100%</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-widest mt-1">Responsive Precision</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative scroll-reveal">
+                <div class="glass-panel p-4 rounded-3xl relative z-10 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop" 
+                         alt="Gourmet Plating" 
+                         class="rounded-2xl w-full h-[520px] object-cover filter brightness-90 hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="absolute -bottom-6 -left-6 w-2/3 h-2/3 glass-panel rounded-3xl -z-0 bg-emerald-900/10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culinary Menu Showcase -->
+    <section id="menu" class="py-32 bg-black/40 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 scroll-reveal">
+                <span class="text-xs uppercase tracking-widest text-amber-300 font-medium">Gastronomic Artistry</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-white font-light mt-3 mb-6">Signature Tasting Menu</h2>
+                <p class="text-slate-400 font-light text-sm">Harmonizing seasonal ingredients with avant-garde culinary techniques.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="glass-card rounded-3xl overflow-hidden p-6 flex flex-col justify-between scroll-reveal">
+                    <div>
+                        <div class="h-64 rounded-2xl overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Gourmet Dish" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-xs text-amber-300 uppercase tracking-widest">First Course</span>
+                        <h3 class="font-serif text-2xl text-white mt-2 mb-3">Truffle Infused Burrata</h3>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">Aged balsamic glaze, heirloom tomatoes, basil oil crystal essence.</p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 uppercase">Sommelier Pairing</span>
+                        <span class="font-serif text-lg text-amber-300">$38</span>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="glass-card rounded-3xl overflow-hidden p-6 flex flex-col justify-between scroll-reveal">
+                    <div>
+                        <div class="h-64 rounded-2xl overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Prime Ribeye" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-xs text-amber-300 uppercase tracking-widest">Main Course</span>
+                        <h3 class="font-serif text-2xl text-white mt-2 mb-3">Dry-Aged Wagyu Tenderloin</h3>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">Wild chanterelles, bone marrow jus, roasted garlic pomme purée.</p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 uppercase">Sommelier Pairing</span>
+                        <span class="font-serif text-lg text-amber-300">$95</span>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="glass-card rounded-3xl overflow-hidden p-6 flex flex-col justify-between scroll-reveal">
+                    <div>
+                        <div class="h-64 rounded-2xl overflow-hidden mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Luxury Dessert" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-xs text-amber-300 uppercase tracking-widest">Dessert</span>
+                        <h3 class="font-serif text-2xl text-white mt-2 mb-3">Dark Cacao Sphere</h3>
+                        <p class="text-slate-400 text-xs font-light leading-relaxed">Valrhona chocolate, salted pistachio praline, warm espresso reduction.</p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 uppercase">Sommelier Pairing</span>
+                        <span class="font-serif text-lg text-amber-300">$28</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfect For Section -->
+    <section id="applications" class="py-32 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 scroll-reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-amber-300 font-medium">Versatile Applications</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white font-light mt-2">Perfect For Fine Dining</h2>
+                </div>
+                <p class="text-slate-400 text-xs max-w-md font-light mt-4 md:mt-0">
+                    Engineered for flexibility and seamless customization across high-end culinary domains.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <script>
+                    const sectors = [
+                        "Fine Dining Restaurants", "Luxury Bistro Websites", "Gourmet Food Services",
+                        "Catering Companies", "Chef Personal Brands", "Wine Cellars",
+                        "Event Venues", "Food Critics and Bloggers", "Private Dining Experiences",
+                        "Restaurant Review Platforms", "Food Photography Portfolios", "Culinary Schools",
+                        "Online Food Delivery Services"
+                    ];
+                    
+                    document.write(sectors.map(sector => `
+                        <div class="glass-panel p-5 rounded-2xl flex items-center justify-between hover:border-amber-300/40 transition-all group scroll-reveal">
+                            <span class="text-xs text-slate-300 font-light group-hover:text-white transition-colors uppercase tracking-wider">${sector}</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-300/30 group-hover:bg-amber-300 transition-all"></span>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-32 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-16 border border-amber-300/20 shadow-2xl scroll-reveal">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-widest text-amber-300 font-medium">Table Reservation</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-white font-light mt-2">Secure Your Dining Experience</h2>
+                <p class="text-slate-400 text-xs font-light mt-3">Reserve an intimate evening of fine gastronomy.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Your reservation inquiry has been received.');" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 mb-2">Guest Name</label>
+                    <input type="text" placeholder="Lord / Lady Sterling" required class="w-full px-5 py-3.5 rounded-xl glass-panel text-white focus:outline-none focus:border-amber-300 text-xs border border-amber-300/10">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 mb-2">Contact Email</label>
+                    <input type="email" placeholder="sterling@estate.com" required class="w-full px-5 py-3.5 rounded-xl glass-panel text-white focus:outline-none focus:border-amber-300 text-xs border border-amber-300/10">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 mb-2">Date</label>
+                    <input type="date" required class="w-full px-5 py-3.5 rounded-xl glass-panel text-white focus:outline-none focus:border-amber-300 text-xs border border-amber-300/10">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 mb-2">Seating Preference</label>
+                    <select class="w-full px-5 py-3.5 rounded-xl glass-panel text-white focus:outline-none focus:border-amber-300 text-xs border border-amber-300/10 bg-[#080B0A]">
+                        <option>Main Dining Room</option>
+                        <option>Private Cellar Suite</option>
+                        <option>Chef's Counter</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 mb-2">Special Requests / Dietary Preferences</label>
+                    <textarea rows="3" placeholder="Inform us of any specific dietary requirements or occasions..." class="w-full px-5 py-3.5 rounded-xl glass-panel text-white focus:outline-none focus:border-amber-300 text-xs border border-amber-300/10"></textarea>
+                </div>
+                <div class="md:col-span-2 text-center mt-4">
+                    <button type="submit" class="w-full py-4 rounded-full bg-amber-300 text-black font-semibold text-xs uppercase tracking-widest hover:bg-amber-200 transition-all shadow-lg shadow-amber-300/10">
+                        Confirm Reservation Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-amber-300/10 py-16 relative z-10 glass-panel">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <a href="#" class="font-serif text-3xl tracking-widest text-white font-light">BASILICO</a>
+                <p class="text-slate-400 text-xs font-light mt-2">A Premium Fine Dining Digital Template.</p>
+            </div>
+            <div class="text-xs text-slate-500 uppercase tracking-widest">
+                © 2026 BASILICO Template. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Motion Physics Script -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Parallax Background
+        gsap.to(".hero-bg", {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 120,
+            scale: 1.15
+        });
+
+        // Hero Content Entrance
+        gsap.from(".hero-content > *", {
+            duration: 1.4,
+            y: 50,
+            opacity: 0,
+            stagger: 0.15,
+            ease: "power3.out"
+        });
+
+        // Scroll Reveal Animation for Elements
+        gsap.utils.toArray(".scroll-reveal").forEach((element) => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 35,
+                opacity: 0,
+                duration: 0.9,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
